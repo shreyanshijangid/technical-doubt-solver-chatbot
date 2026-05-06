@@ -1,0 +1,24 @@
+# Dependencies — never push these
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables — NEVER push your API keys
+server/.env
+.env
+
+# Build output
+client/dist/
+client/build/
+
+# Logs
+npm-debug.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

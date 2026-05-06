@@ -1,0 +1,106 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.25rem;
+  max-width: 78%;
+  animation: fadeUp 0.25s ease-out;
+}
+
+.userWrap {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.aiWrap {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.label {
+  font-family: var(--font-head);
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+  margin-left: 0.3rem;
+}
+
+.bubble {
+  padding: 0.875rem 1.125rem;
+  border-radius: 4px 16px 16px 16px;
+  word-break: break-word;
+  position: relative;
+}
+
+.userBubble {
+  background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(139,92,246,0.08));
+  border: 1px solid rgba(139,92,246,0.25);
+  border-right: 2px solid var(--primary);
+  border-radius: 16px 4px 16px 16px;
+  color: var(--text);
+}
+
+.aiBubble {
+  background: var(--ai-bubble);
+  border: 1px solid rgba(34,211,238,0.1);
+  border-left: 2px solid var(--accent);
+  color: var(--text);
+}
+
+.errorBubble {
+  border-left-color: var(--error);
+  background: rgba(244,63,94,0.08);
+}
+
+.time {
+  font-family: var(--font-code);
+  font-size: 0.62rem;
+  color: var(--text-dim);
+  margin-top: 0.25rem;
+  padding: 0 0.3rem;
+}
+
+/* Plain user text */
+.plainText {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Markdown */
+.md { font-size: 0.95rem; line-height: 1.7; }
+.md p { margin-bottom: 0.65rem; }
+.md p:last-child { margin-bottom: 0; }
+.md ul, .md ol { margin-left: 1.4rem; margin-bottom: 0.65rem; }
+.md li { margin-bottom: 0.2rem; }
+.md h1, .md h2, .md h3 { font-family: var(--font-head); font-size: 1rem; margin: 1rem 0 0.4rem; color: var(--text); }
+.md strong { color: var(--accent); }
+.md em { color: var(--gold); }
+.md a { color: var(--primary); }
+.md hr { border: none; border-top: 1px solid var(--border-light); margin: 0.75rem 0; }
+
+.inlineCode {
+  background: rgba(0,0,0,0.35);
+  border: 1px solid var(--border-light);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-family: var(--font-code);
+  font-size: 0.85em;
+  color: var(--accent);
+}
+
+.blockquote {
+  border-left: 3px solid var(--text-muted);
+  margin: 0.75rem 0;
+  padding: 0.5rem 1rem;
+  background: rgba(0,0,0,0.2);
+  border-radius: 0 8px 8px 0;
+  color: var(--text-muted);
+}
+
+.broken { border-left-color: var(--error); background: rgba(244,63,94,0.06); color: var(--text); }
+.fixed  { border-left-color: #10b981;  background: rgba(16,185,129,0.06);  color: var(--text); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}

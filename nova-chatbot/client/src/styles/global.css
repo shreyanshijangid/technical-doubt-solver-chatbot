@@ -1,0 +1,101 @@
+:root {
+  /* Core Colors */
+  --bg:            #08080f;
+  --sidebar-bg:    #0c0c1a;
+  --panel-bg:      rgba(15, 15, 30, 0.85);
+  --glass:         rgba(255, 255, 255, 0.04);
+  --glass-hover:   rgba(255, 255, 255, 0.07);
+
+  /* Accent Palette */
+  --primary:       #8b5cf6;        /* violet */
+  --primary-glow:  rgba(139, 92, 246, 0.35);
+  --accent:        #22d3ee;        /* cyan */
+  --accent-glow:   rgba(34, 211, 238, 0.3);
+  --gold:          #fbbf24;        /* amber — used for AI label */
+  --error:         #f43f5e;
+
+  /* Borders */
+  --border:        rgba(139, 92, 246, 0.2);
+  --border-light:  rgba(255, 255, 255, 0.06);
+
+  /* Text */
+  --text:          #e2e8f0;
+  --text-muted:    #64748b;
+  --text-dim:      #334155;
+
+  /* Bubbles */
+  --user-bubble:   rgba(139, 92, 246, 0.12);
+  --ai-bubble:     rgba(34, 211, 238, 0.07);
+  --code-bg:       #060612;
+
+  /* Fonts */
+  --font-head:     'Orbitron', monospace;
+  --font-body:     'Rajdhani', sans-serif;
+  --font-code:     'Share Tech Mono', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Subtle noise texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* Animated gradient orbs in background */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 80%, rgba(34, 211, 238, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+}
+
+code, pre {
+  font-family: var(--font-code);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.3); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+}

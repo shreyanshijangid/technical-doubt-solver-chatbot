@@ -1,0 +1,102 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.track {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.track::-webkit-scrollbar { display: none; }
+
+.pill {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 99px;
+  background: var(--glass);
+  border: 1px solid var(--border-light);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.pill:hover {
+  background: var(--glass-hover);
+  color: var(--text);
+  border-color: rgba(139,92,246,0.4);
+  transform: translateY(-1px);
+}
+
+.pill.active {
+  background: linear-gradient(135deg, rgba(139,92,246,0.28), rgba(34,211,238,0.12));
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 14px var(--primary-glow), inset 0 1px 0 rgba(255,255,255,0.1);
+  transform: translateY(-1px);
+}
+
+.icon {
+  font-size: 0.85rem;
+}
+
+/* Context Banner — appears when a specific subject is selected */
+.contextBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  background: linear-gradient(90deg, rgba(139,92,246,0.12), rgba(34,211,238,0.06));
+  border: 1px solid rgba(139,92,246,0.25);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  animation: slideIn 0.2s ease-out;
+}
+
+.contextIcon {
+  font-size: 0.9rem;
+}
+
+.contextLabel {
+  color: var(--text-muted);
+}
+
+.contextLabel strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.contextDesc {
+  color: var(--text-dim);
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  flex: 1;
+}
+
+.contextClear {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0 0.2rem;
+  border-radius: 4px;
+  transition: color 0.2s;
+}
+.contextClear:hover { color: var(--error); }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
